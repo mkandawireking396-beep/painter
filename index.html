@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King's Painting Services</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f8f8f8;
+            color: #222;
+        }
+
+        header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+
+        nav {
+            margin-top: 1rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        section {
+            max-width: 700px;
+            margin: 2rem auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        form label {
+            display: block;
+            margin-top: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        form button {
+            background: #2c3e50;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        form button:hover {
+            background: #1a242f;
+        }
+
+        .success-message {
+            color: green;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 2rem 1rem;
+            }
+            section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>King's Painting Services</h1>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#request">Make a Request</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Brighten Your Space!</h1>
+        <p>Professional painting services for homes, offices, and commercial properties. Quality you can trust, colors you'll love.</p>
+        <a href="#request" style="background:#fff;color:#2c3e50;padding:0.7rem 2rem;border-radius:4px;text-decoration:none;font-weight:600;">Request a Service</a>
+    </div>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <ul>
+            <li>Interior Painting</li>
+            <li>Exterior Painting</li>
+            <li>Wallpaper Removal</li>
+            <li>Color Consultation</li>
+            <li>Commercial Painting</li>
+            <li>Touch-ups and Repairs</li>
+        </ul>
+        <p>We use high-quality paints and expert techniques to ensure your satisfaction. No job is too big or too small!</p>
+    </section>
+
+    <section id="request">
+        <h2>Make a Request</h2>
+        <form id="requestForm">
+            <div class="success-message" id="successMsg" style="display:none;"></div>
+            <label for="name">Your Name *</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" required>
+
+            <label for="service">Service Requested *</label>
+            <input type="text" id="service" required placeholder="e.g., Interior Painting">
+
+            <label for="details">Additional Details</label>
+            <textarea id="details" rows="4" placeholder="Describe your project..."></textarea>
+
+            <button type="submit">Submit Request</button>
+        </form>
+    </section>
+
+    <footer>
+        &copy; 2025 King's Painting Services. All rights reserved.
+    </footer>
+
+    <script>
+        const form = document.getElementById('requestForm');
+        const successMsg = document.getElementById('successMsg');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Here you would send the data to your backend/server
+            // For demo, just show a success message
+            successMsg.textContent = "Thank you for your request! We'll get back to you soon.";
+            successMsg.style.display = "block";
+            form.reset();
+        });
+    </script>
+</body>
+</html>
